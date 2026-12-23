@@ -6,6 +6,10 @@ An automated data pipeline and interactive Power BI dashboard analysing Dota 2 h
 
 ![Dota 2 Hero Statistics Dashboard](PowerBi%20Screenshot.png)
 
+## Hero Lookup
+
+![Hero Lookup](Hero%20Lookup%20Shot.png)
+
 ## Project Overview
 
 This project collects and analyses Dota 2 hero statistics using the OpenDota API. Data is retrieved and processed using Python, stored in Supabase, and visualised through an interactive Power BI dashboard.
