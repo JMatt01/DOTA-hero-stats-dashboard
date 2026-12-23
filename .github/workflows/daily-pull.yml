@@ -1,0 +1,47 @@
+name: Daily hero stats pull
+
+on:
+  schedule:
+    # 08:00 UTC every day = 9pm NZ summer time (NZDT)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    env:
+      # Last day (New Zealand date) the pull should run
+      END_DATE: "2026-12-31"
+    steps:
+      - name: Check the date window
+        id: window
+        run: |
+          today=$(TZ=Pacific/Auckland date +%F)
+          echo "NZ date today: $today, last pull day: $END_DATE"
+          if [[ "$today" > "$END_DATE" ]]; then
+            echo "Past the end date, skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the repo
+        if: steps.window.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.window.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        if: steps.window.outputs.run == 'true'
+        run: pip install requests supabase python-dotenv
+
+      - name: Pull hero stats into Supabase
+        if: steps.window.outputs.run == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python data_pull.py
