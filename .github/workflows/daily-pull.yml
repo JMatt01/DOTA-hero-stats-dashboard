@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Last day (New Zealand date) the pull should run
-      END_DATE: "2026-12-31"
+      END_DATE: "2027-01-13"
     steps:
       - name: Check the date window
         id: window
