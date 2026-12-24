@@ -6,23 +6,6 @@ An automated data pipeline and interactive Power BI dashboard analysing Dota 2 h
 
 ![Dota 2 Statistics Dashboard](PowerBi%20Screenshot.png)
 
-## Hero Lookup
-
-![Dota 2 Hero Lookup](Hero%20Lookup%20Shot.png)
-
-The Hero Lookup page provides a detailed breakdown of individual hero performance. Users can select a hero to explore its statistics, compare performance across matchmaking ranks and monitor changes over time.
-
-### Hero Lookup Features
-
-- **Hero Search:** Select individual heroes to view their performance statistics.
-- **Hero Information:** Display hero names, primary attributes and assigned roles.
-- **Hero Win Rate:** View overall win rates and changes since the first recorded snapshot.
-- **Hero Pick Rate:** Track the total number of hero picks across selected matchmaking ranks.
-- **Win Rate Ranking:** See how a hero ranks against other heroes based on win rate.
-- **Professional Statistics:** View hero picks and bans in professional matches.
-- **Rank-Based Performance:** Compare hero win rates across different matchmaking ranks.
-- **Historical Performance:** Visualise changes in hero win rates over time using recorded snapshots.
-
 ## Project Overview
 
 This project collects and analyses Dota 2 hero statistics using the OpenDota API. Data is retrieved and processed using Python, stored in Supabase, and visualised through an interactive Power BI dashboard.
@@ -44,6 +27,23 @@ It consists of two main sections:
 - **Performance Trends:** Monitor changes in hero win rates over time.
 - **Hero Rankings:** Compare individual heroes against others based on win rate.
 - **Automated Data Collection:** Use scheduled GitHub Actions workflows to run recurring data updates.
+
+## Hero Lookup
+
+![Dota 2 Hero Lookup](Hero%20Lookup%20Shot.png)
+
+The Hero Lookup page provides a detailed breakdown of individual hero performance. Users can select a hero to explore its statistics, compare performance across matchmaking ranks and monitor changes over time.
+
+### Hero Lookup Features
+
+- **Hero Search:** Select individual heroes to view their performance statistics.
+- **Hero Information:** Display hero names, primary attributes and assigned roles.
+- **Hero Win Rate:** View overall win rates and changes since the first recorded snapshot.
+- **Hero Pick Rate:** Track the total number of hero picks across selected matchmaking ranks.
+- **Win Rate Ranking:** See how a hero ranks against other heroes based on win rate.
+- **Professional Statistics:** View hero picks and bans in professional matches.
+- **Rank-Based Performance:** Compare hero win rates across different matchmaking ranks.
+- **Historical Performance:** Visualise changes in hero win rates over time using recorded snapshots.
 
 ## Technology Stack
 
