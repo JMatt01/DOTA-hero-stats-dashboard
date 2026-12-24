@@ -3,7 +3,7 @@ name: Daily hero stats pull
 on:
   schedule:
     # 08:00 UTC every day = 9pm NZ summer time (NZDT)
-    - cron: "0 8 * * *"
+    - cron: "17 8 * * *"
   workflow_dispatch:
 
 jobs:
